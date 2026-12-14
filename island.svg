@@ -1,0 +1,122 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Dark glass background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#292C32"/>
+      <stop offset=".45" stop-color="#111318"/>
+      <stop offset="1" stop-color="#050608"/>
+    </linearGradient>
+
+    <!-- Glass frame -->
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#858B94"/>
+      <stop offset=".35" stop-color="#41464E"/>
+      <stop offset=".7" stop-color="#171A1F"/>
+      <stop offset="1" stop-color="#777D86"/>
+    </linearGradient>
+
+    <!-- Main island -->
+    <linearGradient id="peak" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#E1E3E6"/>
+      <stop offset=".22" stop-color="#AEB3BA"/>
+      <stop offset=".55" stop-color="#555B64"/>
+      <stop offset="1" stop-color="#242830"/>
+    </linearGradient>
+
+    <!-- Foreground glass -->
+    <linearGradient id="shore" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#AEB3BA"/>
+      <stop offset=".5" stop-color="#626872"/>
+      <stop offset="1" stop-color="#343941"/>
+    </linearGradient>
+
+    <!-- Glass reflection -->
+    <linearGradient id="reflection" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Soft shadow -->
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+
+    <!-- Subtle glass glow -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+
+    <clipPath id="clip">
+      <rect x="36" y="36" width="952" height="952" rx="238"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect x="36" y="36" width="952" height="952" rx="238" fill="url(#bg)"/>
+
+  <!-- Inner ambient light -->
+  <ellipse cx="360" cy="170" rx="430" ry="300"
+           fill="#FFFFFF" opacity=".035" filter="url(#shadow)"/>
+
+  <g clip-path="url(#clip)">
+    <!-- Frame -->
+    <rect x="38" y="38" width="948" height="948" rx="236"
+          fill="none" stroke="url(#frame)" stroke-width="12"/>
+
+    <!-- Main island shadow -->
+    <path d="M206 650 L430 366 Q512 258 594 366 L818 650 Q827 664 807 664 H217 Q197 664 206 650Z"
+          fill="#000000" opacity=".55" filter="url(#shadow)"/>
+
+    <!-- Main island -->
+    <path d="M206 650 L430 366 Q512 258 594 366 L818 650 Q827 664 807 664 H217 Q197 664 206 650Z"
+          fill="url(#peak)"/>
+
+    <!-- Glass highlight -->
+    <path d="M430 366 Q512 258 594 366 L818 650 Q827 664 807 664 H217 Q197 664 206 650Z"
+          fill="url(#reflection)"/>
+
+    <!-- Foreground ridge -->
+    <path d="M206 650 L355 514 Q408 466 460 514 L604 650Z"
+          fill="#343941"/>
+
+    <path d="M206 650 L355 514 Q408 466 460 514 L604 650Z"
+          fill="url(#reflection)" opacity=".8"/>
+
+    <!-- Ridge glass edge -->
+    <path d="M206 650 L355 514 Q408 466 460 514"
+          fill="none" stroke="#E1E3E6"
+          stroke-opacity=".35" stroke-width="5"/>
+
+    <!-- Water layers -->
+    <rect x="210" y="710" width="604" height="42" rx="21"
+          fill="url(#shore)"/>
+
+    <rect x="210" y="710" width="604" height="42" rx="21"
+          fill="url(#reflection)"/>
+
+    <rect x="294" y="790" width="436" height="38" rx="19"
+          fill="url(#shore)" opacity=".9"/>
+
+    <rect x="294" y="790" width="436" height="38" rx="19"
+          fill="url(#reflection)"/>
+
+    <rect x="402" y="864" width="220" height="34" rx="17"
+          fill="url(#shore)" opacity=".82"/>
+
+    <rect x="402" y="864" width="220" height="34" rx="17"
+          fill="url(#reflection)"/>
+
+    <!-- Subtle top glass reflection -->
+    <path d="M275 52 H740 Q870 52 940 170"
+          fill="none" stroke="#FFFFFF"
+          stroke-opacity=".12" stroke-width="7"
+          stroke-linecap="round"/>
+
+    <!-- Outer glass contour -->
+    <rect x="43" y="43" width="938" height="938" rx="231"
+          fill="none" stroke="#FFFFFF"
+          stroke-opacity=".07" stroke-width="3"/>
+  </g>
+</svg>
