@@ -1,7 +1,7 @@
 # Island
 
 <p align="center">
-  <img src="public/logo.svg" width="120" alt="Island logo">
+  <img src="public/Logo.svg" width="120" alt="Island logo">
 </p>
 
 <p align="center">
